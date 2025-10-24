@@ -1,0 +1,58 @@
+/* footer */
+footer{
+    margin: 0;
+    padding-top: 50px;
+    height: 400px;
+    background-color: black;
+}
+
+.footer-subscribe{
+    width: 60%;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+.footer-subscribe h1 {
+    font-size: 2.5em;
+    color: white;
+}
+
+.sub-btn > input[type=text]{
+    font-size: 20px;
+    padding: 5px;
+    outline: none;
+    border: none;
+    width: 500px;
+}
+
+.sub-btn > a > button {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    color: white;
+    border: none;
+    font-size: 20px;
+    padding: 5px;
+    background-color: #363636;
+    transition: background-color 0.3s ease, color 0.3s ease; 
+}
+
+.sub-btn > a > button:hover{
+    background-color: white;
+    color: black;
+    transition-delay: 0.1s;
+}
+
+.footer-desc{
+    display: flex;
+    width: 60%;
+    margin: 50px auto;
+    justify-content: space-between;
+}
+
+.footer-desc > div > h2,p {
+    color: white;
+}

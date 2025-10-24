@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>show-more-page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./3.css">
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    .popup-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000; 
+    }
+    
+    .popup {
+        gap: 30px;
+        background-color: white;
+        padding: 20px;
+        border-radius: 5px;
+        width: 411px;
+        height: 297px;
+        text-align: center;
+        z-index: 1001; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+    
+    .popup img {
+        width: 20%;
+    }
+    
+    .popup button {
+        padding: 5px;
+        width: 200px;
+        margin-top: 10px;
+    }
+    
+    .popup-container.active + nav .search-bar input {
+        background-color: rgba(255, 255, 255, 0.5); 
+    }
+    
+    .CHECKOUT-BTN {
+        display: block;
+        margin: 0 auto; 
+        margin-top: 20px; 
+        padding: 5px;
+        width: 70%;
+        background-color: black;
+        color: white;
+    }
+    
+    .CHECKOUT-BTN:hover {
+        background-color: white;
+        color: black;
+    }
+
+    .popup a button{
+        background-color: black;
+        color: white;
+    }
+
+    .popup a button:hover{
+        background-color: white;
+        color: black;
+    }
+</style>
+<body>
+
+<!-- Nav bar -->
+<nav>
+    <div class="nav-bar">
+        <div class="nav-menu" style="display: flex;">
+            <a href="#">Belanja-Pedia</a>
+            <a href="#">Home</a>
+            <a href="#">Featured</a>
+            <a href="#">Products</a>
+            <a href="#">New</a>
+            <div class="search-bar">
+                <input type="text" placeholder="Iphone 69 Pertamax">
+                <a href=""><button>SEARCH</button></a>
+            </div>
+        </div>
+
+        <div class="nav-icon" style="display: flex;">
+            <a href="#"><img src="./User.svg" alt=""></a>
+            <a href="#"><img src="./Cart.svg" alt=""></a>
+        </div>
+    </div>
+</nav>
+
+<div class="box">
+    <div class="left">
+        <div class="buy">
+            <div class="product">
+                <img src="./product.png" alt="">
+            </div>
+            <div class="desc">
+                <h3>iPhone 69 Pertamax - The Ultimate Edition -<br>
+                    Black - 128GB Storage 
+                </h3>
+                <div class="tags">
+                    <img src="./tag1.png" alt="">
+                    <img src="./tag2.png" alt="">
+                    <img src="./tag3.png" alt="">
+                </div>
+                <div class="btn">
+                    <a href=""><button>Remove</button></a>
+                    <a href=""><button>Save for later</button></a>
+                </div>
+            </div>
+        </div>
+        <hr style="margin: 30px 0;">
+        <div class="buy">
+            <div class="product">
+                <img src="./product.png" alt="">
+            </div>
+            <div class="desc">
+                <h3>iPhone 69 Pertamax - The Ultimate Edition -<br>
+                    Black - 128GB Storage 
+                </h2>
+                <div class="tags">
+                    <img src="./tag1.png" alt="">
+                    <img src="./tag2.png" alt="">
+                    <img src="./tag3.png" alt="">
+                </div>
+                <div class="btn">
+                    <a href=""><button>Remove</button></a>
+                    <a href=""><button>Save for later</button></a>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="right">
+        <div class="price">
+            <div class="left-sum">
+                <h3>Subtotal:</h3>
+                <h3>Discount:</h3>
+                <h3>Tax:</h3>
+            </div>
+            <div class="right-sum">
+                <h3>$2.000</h3>
+                <h3>- $100</h3>
+                <h3>+ $50</h3>
+            </div>
+        </div>
+        <hr>
+        <div class="total">
+            <h3>TOTAL:</h3>
+            <h3>$2.100</h3>
+        </div>
+
+        <form id="checkoutForm">
+            <button onclick="showPopup()" class="CHECKOUT-BTN">CHECKOUT</button>
+        </form>
+        <div class="payments">
+            
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>    
+    <div class="footer-subscribe">
+        <h1>Subscribe To Our <br> Newsletter</h1>
+        <div class="sub-btn" style="position: relative;">
+            <input type="text" placeholder="someone@gmail.com">
+            <a href=""><button>SUBSCRIBE</button></a>
+        </div>
+    </div>
+
+    <div class="footer-desc">
+        <div>
+            <h2>Our information</h2> <br>
+            <p>xxx - Indo</p>
+            <p>Lorem epsun</p>
+            <p>123-456-789</p>
+        </div>
+        <div>
+            <h2>About us</h2> <br>
+            <p>Support center</p> 
+            <p>Customer Service</p> 
+            <p>FAQ</p> 
+            <p>Copyright</p>    
+        </div>
+        <div>
+            <h2>Product</h2> <br>
+            <p>T-shirts</p>
+            <p>Gadget</p>
+            <p>Technology</p>
+            <p>Consoles</p>
+            <p>PC</p>
+        </div>
+        <div>
+            <h2>Social</h2> <br>
+            <div class="socials" style="justify-content: center;">
+                <a href=""><img src="./Whatsapp.png" alt=""></a>
+                <a href=""><img src="./Instagram.png" alt=""></a>
+                <a href=""><img src="./Facebook.png" alt=""></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="popup-container" id="popupContainer">
+    <div class="popup">
+        <h2>Confirm Payment?</h2>
+        <img src="./Confirm.svg" alt="">
+        <a href="./2.html"><button onclick="confirmPayment()">CONFIRM</button></a>
+    </div>
+</div>
+
+<script>
+    function showPopup() {
+        document.getElementById('popupContainer').style.display = 'flex';
+    }
+
+    function confirmPayment() {
+        // Add your logic for confirming payment here
+        // For now, let's just hide the popup
+        hidePopup();
+    }
+
+    function hidePopup() {
+        document.getElementById('popupContainer').style.display = 'none';
+    }
+
+    // Show the popup when the page loads
+    window.onload = function() {
+        showPopup();
+    }
+
+    // Prevent default form submission behavior
+    document.getElementById('checkoutForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+    });
+</script>
+
+
+</body>
+</html>
